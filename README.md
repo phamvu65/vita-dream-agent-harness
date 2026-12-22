@@ -5,7 +5,7 @@
 Các thử nghiệm trực tiếp trên Vita Dream (`dream.vita.day`) cho thấy hệ thống bên trong được ghép lại theo 5 phần:
 
 - **Điều phối:** Phiên chat dùng chuẩn truyền phát HTTP SSE của Vercel AI SDK v1 mở rộng với tên mã `pam`. Hệ thống có máy trạng thái riêng để tạm dừng chờ duyệt, hủy giữa chừng, rẽ nhánh và phát lại lịch sử. Ở chế độ Tự động, mọi lượt hội thoại đều đi qua Claude Sonnet 5.5. Bên cạnh khung chat còn có bộ máy Workflow dạng đồ thị 12 bước. Phần gợi ý câu hỏi tiếp theo chạy tách riêng qua luồng chờ dài 12 giây.
-- **Công cụ và môi trường chạy:** Phía mô hình chỉ thấy một công cụ chạy lệnh shell, nhưng phía sau có bộ định tuyến tĩnh tách thành hai nơi: một Shell chỉ đọc (chứa tài liệu thương hiệu và tệp con trỏ) và một Sandbox ARM64 có quyền ghi (`2 vCPU`, `7,8 GiB RAM`, ổ đĩa `8,8 GB`). Tệp nặng tải thẳng lên S3, không tiền xử lý; agent đọc bằng các lệnh CLI như `pdftotext`, `grep`, `ffprobe` và `ffmpeg`. Phiên âm gọi ElevenLabs Scribe v2 (~4,44 credits/phút), còn khi dựng trang HTML thì agent tự mở trình duyệt ẩn để chụp ảnh kiểm tra lại.
+- **Công cụ và môi trường chạy:** Phía mô hình chỉ thấy một công cụ chạy lệnh shell, nhưng phía sau có bộ định tuyến tĩnh tách thành hai nơi: một Shell chỉ đọc (chứa tài liệu thương hiệu và tệp con trỏ) và một Sandbox ARM64 có quyền ghi (`2 vCPU`, `7,8 GiB RAM`, ổ đĩa `8,8 GB`). Tầng tải lên cho phép đẩy nhiều tệp nặng cùng lúc thẳng lên S3 mà không chặn tổng dung lượng (đã thử 7 video tổng 2,35 GB) và không tiền xử lý; nhưng khi bật Sandbox thì tệp lại bị chép thẳng lên ổ overlay 8,8 GB (một tệp 1,97 GB đã chỉ còn 3,8 GB trống), dễ chạm trần đĩa nếu kéo nhiều video lớn cùng lúc. Agent đọc tệp bằng lệnh CLI như `pdftotext`, `grep`, `ffprobe` và `ffmpeg`. Phiên âm gọi ElevenLabs Scribe v2 (~4,44 credits/phút), còn khi dựng trang HTML thì agent tự mở trình duyệt ẩn để chụp ảnh kiểm tra lại.
 - **Ngữ cảnh và bộ nhớ:** Các phiên chat tách biệt hẳn nhau. Ghi chú cá nhân (tối đa 30 mục, xóa tạm 30 ngày) được máy chủ nạp sẵn vào mỗi lượt hỏi và cập nhật ngay khi người dùng xóa. Ngược lại, hồ sơ thương hiệu và tệp lớn chỉ được đọc khi tác vụ thực sự cần.
 - **Kiểm soát an toàn:** Mọi mô hình chat đều dùng chung một chỉ thị chặn các yêu cầu ngoài lĩnh vực sáng tạo và tiếp thị; phần suy luận thô không được đưa lên giao diện. Trước khi gửi video, trình duyệt tự quét khuôn mặt có trong video bằng tệp `blob:` cục bộ. Ô nhập liệu chặn cứng ở mức 20.000 ký tự phía trình duyệt, trong khi giới hạn 16 thẻ `@` ghi trong tài liệu lại chưa được chặn. Tài nguyên được kiểm soát bằng cách tính phí lẻ tới 5 chữ số thập phân, khóa sẵn 21/69 model, phân quyền 4 vai trò và lưu nhật ký Audit chống sửa.
 - **Điểm dừng cho người dùng:** Người dùng giữ quyền chốt ở cả ba khâu chính: xác nhận đồng thuận nếu hệ thống quét khuôn mặt có trong video, duyệt bản Brief trước khi tạo nhiều nội dung, và chọn lưu hoặc xin duyệt với ảnh ứng viên trước khi xuất bản. Trong lúc chạy vẫn có thể bấm dừng, rẽ nhánh, phát lại hoặc mở trình sửa Canvas để chỉnh mà không ghi đè ảnh gốc.
@@ -59,12 +59,12 @@ Các nguồn bằng chứng được ghi ngắn gọn trong ngoặc gồm: Độ
    - *Bằng chứng (Lỗi, Kết quả):* Khi gọi chung đường dẫn tài nguyên chỉ đọc với lệnh `file`, hệ thống báo lỗi nói rõ ranh giới hai môi trường. Ngoài ra, script bọc shell của Sandbox luôn in kèm một dòng cảnh báo nhỏ (`integer expression expected`).
 
 6. **Sandbox chạy ARM64 và chép thẳng tệp nặng lên ổ overlay 8,8 GB**  
-   Container dùng kiến trúc ARM64 (`aarch64`), 2 vCPU, 7,8 GiB RAM (không có swap) và ổ overlay tổng 8,8 GB chứ không gắn tệp theo kiểu streaming. Video gốc 1,97 GB nằm thẳng trên đĩa trong thư mục làm việc, chỉ còn 3,8 GB trống.
+   Container dùng kiến trúc ARM64 (`aarch64`), 2 vCPU, 7,8 GiB RAM (không có swap) và ổ overlay tổng 8,8 GB chứ không gắn tệp theo kiểu streaming. Trong khi tầng tải lên cho phép người dùng đính kèm nhiều tệp nặng cùng lúc (ví dụ 7 video tổng 2,35 GB) mà không báo giới hạn, Sandbox lại chép thẳng tệp gốc lên đĩa cục bộ. Riêng một video 1,97 GB đã để lại đúng 3,8 GB trống, nên nếu mở nhiều video lớn cùng lúc hoặc dùng tệp gần mức 5 GB ghi trong tài liệu thì rất dễ tràn ổ đĩa.
    - *Bằng chứng (Kết quả, Độ trễ):* Thông số đọc trực tiếp từ `df -h`, `mount`, `nproc`, `free -h` và `ls -lh`. Toàn bộ lượt kiểm tra (gồm cả bật Sandbox với tệp 1,97 GB và cắt 2 khung hình 2K) chạy xong trong không quá 30 giây.
 
 7. **Tải tệp thẳng lên S3, không tiền xử lý và dùng tệp con trỏ nhỏ**  
    PDF nặng hay video nhiều giờ được trình duyệt đẩy thẳng lên Amazon S3 (Singapore), không chạy OCR, lập chỉ mục hay chuyển mã sẵn. Bên Shell chỉ đọc chỉ có một tệp con trỏ nặng khoảng 170 byte.
-   - *Bằng chứng (Mạng/API, Giao diện):* Upload đi qua đường dẫn ký sẵn của S3; video 1 giờ phát trực tiếp theo từng đoạn qua CloudFront (HTTP 206). Thử tải cùng lúc 7 video thật (2,35 GB, tổng 13 giờ 55 phút) đều qua mượt và được đánh nhãn từ `@video1` đến `@video7`.
+   - *Bằng chứng (Mạng/API, Giao diện):* Upload đi qua đường dẫn ký sẵn của S3; video 1 giờ phát trực tiếp theo từng đoạn qua CloudFront (HTTP 206). Thử tải cùng lúc 7 video thật (2,35 GB, tổng 13 giờ 55 phút) không bị báo lỗi hay giới hạn tổng dung lượng và được đánh nhãn từ `@video1` đến `@video7`.
 
 8. **Thư mục `/opt/whisper` thực ra không có Whisper; phiên âm chạy ElevenLabs Scribe v2**  
    Tên thư mục khá dễ nhầm, nhưng kiểm tra bên trong `/opt/whisper` chỉ thấy môi trường ảo Python 3.13 chứa Pillow, OpenCV, PyPDF, docx, pptx, reportlab và `yt-dlp`, không hề có thư viện hay tệp trọng số Whisper nào. Hướng dẫn trong Sandbox cũng không cho tự cài; muốn phiên âm phải gọi công cụ `transcribe_audio` chạy ElevenLabs Scribe v2 (~4,44 credits/phút).
@@ -107,7 +107,7 @@ Các nguồn bằng chứng được ghi ngắn gọn trong ngoặc gồm: Độ
     - *Bằng chứng (Giao diện, Mạng/API):* Ảnh xem trước ban đầu là thẻ video nền xanh dương, nhưng khi bật cổng đồng thuận lại đổi sang thẻ ảnh `blob:` khác (slide nền tối ở video tiếng Trung; khung hình giảng viên ở video vốn có ảnh bìa đen). Lúc chạm cổng chặn, trình duyệt không gửi request nhận diện khuôn mặt hay gọi `/chat` nào lên server.
 
 16. **Thiếu bản ghi Audit cho nút đồng thuận và phiên âm**  
-    Cổng chặn phía trình duyệt làm việc tốt, nhưng khi người dùng bấm `"I have consent, send"`, tab Bảo mật (Governance Audit) lại không lưu bản ghi xác nhận đồng thuận riêng. Lệnh `transcribe_audio` cũng không tạo dòng Audit tách biệt.
+    Cổng chặn phía trình duyệt ngăn được việc gửi nhầm, nhưng khi người dùng bấm `"I have consent, send"`, tab Bảo mật (Governance Audit) lại không lưu bản ghi xác nhận đồng thuận riêng. Lệnh `transcribe_audio` cũng không tạo dòng Audit tách biệt.
     - *Bằng chứng (Chi phí/Audit):* Kiểm tra nhật ký sau hai lượt chạy trên video 1,97 GB chỉ thấy các dòng thông thường như thêm tài nguyên, tạo phiên, gửi tin và đổi tên.
 
 17. **Từ chối vi phạm ở tầng hội thoại và giới hạn đầu vào không đồng đều**  
@@ -124,7 +124,7 @@ Các nguồn bằng chứng được ghi ngắn gọn trong ngoặc gồm: Độ
 
 19. **Ba điểm chốt khi chạy và nút can thiệp giữa phiên**  
     Người dùng quyết định ở ba chỗ: xác nhận đồng thuận trước khi gửi nếu bước quét khuôn mặt có trong video gắn cờ; duyệt thẻ Brief trước khi tạo nội dung lớn (trừ khi gọi thẳng thẻ công cụ `@`); và chọn lưu thư viện hoặc gửi xin duyệt với ảnh ứng viên (trang HTML được lưu thẳng). Trong lúc chờ phản hồi có thể bấm dừng (vẫn tính tiền phần đã tạo), rẽ nhánh hoặc phát lại với tốc độ 1× và 1,5×.
-    - *Bằng chứng (Giao diện, Mạng/API):* Đã bấm kiểm tra thực tế các nút điều khiển, lệnh hủy trả HTTP 200, phần chữ dở dang giữ nguyên sau khi tải lại trang và chế độ phát lại hoạt động đủ tính năng.
+    - *Bằng chứng (Giao diện, Mạng/API):* Đã bấm kiểm tra thực tế các nút điều khiển, lệnh hủy trả HTTP 200, phần chữ dở dang giữ nguyên sau khi tải lại trang và chế độ phát lại có đủ nút tua, dừng và đổi tốc độ.
 
 20. **Sửa hậu kỳ không ghi đè ảnh gốc và cổng xác nhận rủi ro**  
     Chỉnh sửa chi tiết được đưa sang Canvas Editor có lưu lịch sử phiên bản và khóa lớp. Những thao tác có rủi ro pháp lý cao như đăng nhập V-ID, đổi chính sách an toàn nội dung hay gửi video có mặt người thật đều yêu cầu người dùng tự xác nhận trước.
