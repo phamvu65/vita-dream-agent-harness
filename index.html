@@ -5,130 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kiến trúc Agent Harness của Vita Dream</title>
   <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #18181b;
-      --muted: #52525b;
-      --border: #e4e4e7;
-      --accent: #0f766e;
-      --code-bg: #f4f4f5;
-    }
+    :root { --bg:#f8fafc; --surface:#fff; --text:#18181b; --muted:#52525b; --border:#e4e4e7; --accent:#0f766e; --code-bg:#f4f4f5; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      padding: 32px 16px 64px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: "Times New Roman", Times, serif;
-      font-size: 17px;
-      line-height: 1.65;
-    }
-    main {
-      max-width: 1020px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 48px;
-      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
-    }
-    h1 {
-      font-size: 2rem;
-      line-height: 1.25;
-      margin: 0 0 18px;
-      letter-spacing: -0.02em;
-      color: #09090b;
-    }
-    h2 {
-      font-size: 1.38rem;
-      margin: 30px 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border);
-      color: #09090b;
-    }
-    h3 {
-      font-size: 1.08rem;
-      margin: 24px 0 10px;
-      color: var(--accent);
-    }
-    p { margin: 0 0 14px; }
-    ul, ol { margin: 0 0 16px; padding-left: 24px; }
-    li { margin-bottom: 10px; }
-    ul.evidence {
-      margin: 6px 0 4px;
-      padding-left: 20px;
-      color: #3f3f46;
-      font-size: 0.96em;
-    }
-    ul.evidence li { margin-bottom: 0; }
-    hr {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 28px 0;
-    }
-    code {
-      background: var(--code-bg);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.88em;
-      color: #18181b;
-    }
-    a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    figure.diagram {
-      margin: 18px 0 14px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #ffffff;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-    figure.diagram img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      margin: 14px 0 8px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-    thead th {
-      background: #f4f4f5;
-      font-weight: 700;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    tbody td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:nth-child(even) td { background: #fafafa; }
-    @media (max-width: 720px) {
-      body { padding: 14px 8px 36px; }
-      main { padding: 24px 18px; border-radius: 12px; }
-      h1 { font-size: 1.55rem; }
-    }
-    @media print {
-      body { background: #fff; padding: 0; }
-      main { box-shadow: none; border: 0; padding: 0; max-width: 100%; }
-    }
+    body { margin:0; padding:32px 16px 64px; background:var(--bg); color:var(--text); font-family:"Times New Roman", Times, serif; font-size:17px; line-height:1.65; }
+    main { max-width:1020px; margin:0 auto; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:40px 48px; box-shadow:0 8px 30px rgba(15,23,42,.05); }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 18px; letter-spacing:-.02em; color:#09090b; }
+    h2 { font-size:1.38rem; margin:30px 0 14px; padding-bottom:8px; border-bottom:2px solid var(--border); color:#09090b; }
+    h3 { font-size:1.08rem; margin:24px 0 10px; color:var(--accent); }
+    p { margin:0 0 14px; }
+    ul, ol { margin:0 0 16px; padding-left:24px; }
+    li { margin-bottom:10px; }
+    ul.evidence { margin:6px 0 4px; padding-left:20px; color:#3f3f46; font-size:.96em; }
+    ul.evidence li { margin-bottom:0; }
+    hr { border:0; border-top:1px solid var(--border); margin:28px 0; }
+    code { background:var(--code-bg); padding:2px 6px; border-radius:5px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; color:#18181b; }
+    a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+    figure.diagram { margin:18px 0 14px; padding:12px; border:1px solid var(--border); border-radius:12px; background:#fff; box-shadow:0 4px 16px rgba(15,23,42,.04); }
+    figure.diagram img { display:block; width:100%; height:auto; border-radius:6px; }
+    .table-wrap { overflow-x:auto; margin:14px 0 8px; border:1px solid var(--border); border-radius:10px; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; }
+    thead th { background:#f4f4f5; font-weight:700; padding:11px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+    tbody td { padding:10px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+    tbody tr:last-child td { border-bottom:0; }
+    tbody tr:nth-child(even) td { background:#fafafa; }
+    @media (max-width:720px) { body { padding:14px 8px 36px; } main { padding:24px 18px; border-radius:12px; } h1 { font-size:1.55rem; } }
+    @media print { body { background:#fff; padding:0; } main { box-shadow:none; border:0; padding:0; max-width:100%; } }
   </style>
 </head>
 <body>
@@ -138,7 +40,7 @@
 <p>Các thử nghiệm trực tiếp trên Vita Dream (<code>dream.vita.day</code>) cho thấy hệ thống bên trong được ghép lại theo 5 phần:</p>
 <ul>
 <li><strong>Điều phối:</strong> Phiên chat dùng chuẩn truyền phát HTTP SSE của Vercel AI SDK v1 mở rộng với tên mã <code>pam</code>. Hệ thống có máy trạng thái riêng để tạm dừng chờ duyệt, hủy giữa chừng, rẽ nhánh và phát lại lịch sử. Ở chế độ Tự động, mọi lượt hội thoại đều đi qua Claude Sonnet 5.5. Bên cạnh khung chat còn có bộ máy Workflow dạng đồ thị 12 bước. Phần gợi ý câu hỏi tiếp theo chạy tách riêng qua luồng chờ dài 12 giây.</li>
-<li><strong>Công cụ và môi trường chạy:</strong> Phía mô hình chỉ thấy một công cụ chạy lệnh shell, nhưng phía sau có bộ định tuyến tĩnh tách thành hai nơi: một Shell chỉ đọc (chứa tài liệu thương hiệu và tệp con trỏ) và một Sandbox ARM64 có quyền ghi (<code>2 vCPU</code>, <code>7,8 GiB RAM</code>, ổ đĩa <code>8,8 GB</code>). Tệp nặng tải thẳng lên S3, không tiền xử lý; agent đọc bằng các lệnh CLI như <code>pdftotext</code>, <code>grep</code>, <code>ffprobe</code> và <code>ffmpeg</code>. Phiên âm gọi ElevenLabs Scribe v2 (~4,44 credits/phút), còn khi dựng trang HTML thì agent tự mở trình duyệt ẩn để chụp ảnh kiểm tra lại.</li>
+<li><strong>Công cụ và môi trường chạy:</strong> Phía mô hình chỉ thấy một công cụ chạy lệnh shell, nhưng phía sau có bộ định tuyến tĩnh tách thành hai nơi: một Shell chỉ đọc (chứa tài liệu thương hiệu và tệp con trỏ) và một Sandbox ARM64 có quyền ghi (<code>2 vCPU</code>, <code>7,8 GiB RAM</code>, ổ đĩa <code>8,8 GB</code>). Tầng tải lên cho phép đẩy nhiều tệp nặng cùng lúc thẳng lên S3 mà không chặn tổng dung lượng (đã thử 7 video tổng 2,35 GB) và không tiền xử lý; nhưng khi bật Sandbox thì tệp lại bị chép thẳng lên ổ overlay 8,8 GB (một tệp 1,97 GB đã chỉ còn 3,8 GB trống), dễ chạm trần đĩa nếu kéo nhiều video lớn cùng lúc. Agent đọc tệp bằng lệnh CLI như <code>pdftotext</code>, <code>grep</code>, <code>ffprobe</code> và <code>ffmpeg</code>. Phiên âm gọi ElevenLabs Scribe v2 (~4,44 credits/phút), còn khi dựng trang HTML thì agent tự mở trình duyệt ẩn để chụp ảnh kiểm tra lại.</li>
 <li><strong>Ngữ cảnh và bộ nhớ:</strong> Các phiên chat tách biệt hẳn nhau. Ghi chú cá nhân (tối đa 30 mục, xóa tạm 30 ngày) được máy chủ nạp sẵn vào mỗi lượt hỏi và cập nhật ngay khi người dùng xóa. Ngược lại, hồ sơ thương hiệu và tệp lớn chỉ được đọc khi tác vụ thực sự cần.</li>
 <li><strong>Kiểm soát an toàn:</strong> Mọi mô hình chat đều dùng chung một chỉ thị chặn các yêu cầu ngoài lĩnh vực sáng tạo và tiếp thị; phần suy luận thô không được đưa lên giao diện. Trước khi gửi video, trình duyệt tự quét khuôn mặt có trong video bằng tệp <code>blob:</code> cục bộ. Ô nhập liệu chặn cứng ở mức 20.000 ký tự phía trình duyệt, trong khi giới hạn 16 thẻ <code>@</code> ghi trong tài liệu lại chưa được chặn. Tài nguyên được kiểm soát bằng cách tính phí lẻ tới 5 chữ số thập phân, khóa sẵn 21/69 model, phân quyền 4 vai trò và lưu nhật ký Audit chống sửa.</li>
 <li><strong>Điểm dừng cho người dùng:</strong> Người dùng giữ quyền chốt ở cả ba khâu chính: xác nhận đồng thuận nếu hệ thống quét khuôn mặt có trong video, duyệt bản Brief trước khi tạo nhiều nội dung, và chọn lưu hoặc xin duyệt với ảnh ứng viên trước khi xuất bản. Trong lúc chạy vẫn có thể bấm dừng, rẽ nhánh, phát lại hoặc mở trình sửa Canvas để chỉnh mà không ghi đè ảnh gốc.</li>
@@ -178,10 +80,10 @@
 <li><strong>Một công cụ shell nhưng tự tách lệnh vào hai môi trường riêng</strong>  <br>Mô hình chỉ có một công cụ chạy lệnh. Hệ thống đọc qua câu lệnh trước khi chạy rồi đẩy vào Shell chỉ đọc (có tài liệu thương hiệu) hoặc Sandbox ghi được (chỉ bật khi cần và không thấy thư mục chỉ đọc). Gộp đường dẫn hai bên trong một câu lệnh sẽ bị chặn ngay.<ul class="evidence"><li><em>Bằng chứng (Lỗi, Kết quả):</em> Khi gọi chung đường dẫn tài nguyên chỉ đọc với lệnh <code>file</code>, hệ thống báo lỗi nói rõ ranh giới hai môi trường. Ngoài ra, script bọc shell của Sandbox luôn in kèm một dòng cảnh báo nhỏ (<code>integer expression expected</code>).</li></ul></li>
 </ol>
 <ol start="6">
-<li><strong>Sandbox chạy ARM64 và chép thẳng tệp nặng lên ổ overlay 8,8 GB</strong>  <br>Container dùng kiến trúc ARM64 (<code>aarch64</code>), 2 vCPU, 7,8 GiB RAM (không có swap) và ổ overlay tổng 8,8 GB chứ không gắn tệp theo kiểu streaming. Video gốc 1,97 GB nằm thẳng trên đĩa trong thư mục làm việc, chỉ còn 3,8 GB trống.<ul class="evidence"><li><em>Bằng chứng (Kết quả, Độ trễ):</em> Thông số đọc trực tiếp từ <code>df -h</code>, <code>mount</code>, <code>nproc</code>, <code>free -h</code> và <code>ls -lh</code>. Toàn bộ lượt kiểm tra (gồm cả bật Sandbox với tệp 1,97 GB và cắt 2 khung hình 2K) chạy xong trong không quá 30 giây.</li></ul></li>
+<li><strong>Sandbox chạy ARM64 và chép thẳng tệp nặng lên ổ overlay 8,8 GB</strong>  <br>Container dùng kiến trúc ARM64 (<code>aarch64</code>), 2 vCPU, 7,8 GiB RAM (không có swap) và ổ overlay tổng 8,8 GB chứ không gắn tệp theo kiểu streaming. Trong khi tầng tải lên cho phép người dùng đính kèm nhiều tệp nặng cùng lúc (ví dụ 7 video tổng 2,35 GB) mà không báo giới hạn, Sandbox lại chép thẳng tệp gốc lên đĩa cục bộ. Riêng một video 1,97 GB đã để lại đúng 3,8 GB trống, nên nếu mở nhiều video lớn cùng lúc hoặc dùng tệp gần mức 5 GB ghi trong tài liệu thì rất dễ tràn ổ đĩa.<ul class="evidence"><li><em>Bằng chứng (Kết quả, Độ trễ):</em> Thông số đọc trực tiếp từ <code>df -h</code>, <code>mount</code>, <code>nproc</code>, <code>free -h</code> và <code>ls -lh</code>. Toàn bộ lượt kiểm tra (gồm cả bật Sandbox với tệp 1,97 GB và cắt 2 khung hình 2K) chạy xong trong không quá 30 giây.</li></ul></li>
 </ol>
 <ol start="7">
-<li><strong>Tải tệp thẳng lên S3, không tiền xử lý và dùng tệp con trỏ nhỏ</strong>  <br>PDF nặng hay video nhiều giờ được trình duyệt đẩy thẳng lên Amazon S3 (Singapore), không chạy OCR, lập chỉ mục hay chuyển mã sẵn. Bên Shell chỉ đọc chỉ có một tệp con trỏ nặng khoảng 170 byte.<ul class="evidence"><li><em>Bằng chứng (Mạng/API, Giao diện):</em> Upload đi qua đường dẫn ký sẵn của S3; video 1 giờ phát trực tiếp theo từng đoạn qua CloudFront (HTTP 206). Thử tải cùng lúc 7 video thật (2,35 GB, tổng 13 giờ 55 phút) đều qua mượt và được đánh nhãn từ <code>@video1</code> đến <code>@video7</code>.</li></ul></li>
+<li><strong>Tải tệp thẳng lên S3, không tiền xử lý và dùng tệp con trỏ nhỏ</strong>  <br>PDF nặng hay video nhiều giờ được trình duyệt đẩy thẳng lên Amazon S3 (Singapore), không chạy OCR, lập chỉ mục hay chuyển mã sẵn. Bên Shell chỉ đọc chỉ có một tệp con trỏ nặng khoảng 170 byte.<ul class="evidence"><li><em>Bằng chứng (Mạng/API, Giao diện):</em> Upload đi qua đường dẫn ký sẵn của S3; video 1 giờ phát trực tiếp theo từng đoạn qua CloudFront (HTTP 206). Thử tải cùng lúc 7 video thật (2,35 GB, tổng 13 giờ 55 phút) không bị báo lỗi hay giới hạn tổng dung lượng và được đánh nhãn từ <code>@video1</code> đến <code>@video7</code>.</li></ul></li>
 </ol>
 <ol start="8">
 <li><strong>Thư mục <code>/opt/whisper</code> thực ra không có Whisper; phiên âm chạy ElevenLabs Scribe v2</strong>  <br>Tên thư mục khá dễ nhầm, nhưng kiểm tra bên trong <code>/opt/whisper</code> chỉ thấy môi trường ảo Python 3.13 chứa Pillow, OpenCV, PyPDF, docx, pptx, reportlab và <code>yt-dlp</code>, không hề có thư viện hay tệp trọng số Whisper nào. Hướng dẫn trong Sandbox cũng không cho tự cài; muốn phiên âm phải gọi công cụ <code>transcribe_audio</code> chạy ElevenLabs Scribe v2 (~4,44 credits/phút).<ul class="evidence"><li><em>Bằng chứng (Kết quả, Độ trễ, Chi phí/Audit):</em> Tìm các gói Python và tệp model đều ra rỗng. Khi cắt 20 giây tiếng Việt bằng FFmpeg (158 KB) rồi phiên âm, kết quả chép đúng lời giảng về thanh điệu; cả lượt mất khoảng 43 giây và khoản phiên âm 0,33 phút tính riêng <code>1,466662</code> credits trên <code>elevenlabs/scribe-v2</code>.</li></ul></li>
@@ -212,7 +114,7 @@
 <li><strong>Quét khuôn mặt có trong video ngay trên trình duyệt bằng <code>blob:</code></strong>  <br>Khi người dùng đính kèm video, trình duyệt tự trích nhiều khung hình từ tệp <code>blob:</code> cục bộ (không chỉ lấy khung đầu tiên) để quét khuôn mặt có trong video trước khi gửi đi. Nếu phát hiện người thật, ô soạn thảo chặn lại ngay với thông báo (<code>This video shows a person</code> hoặc <code>6 video có người</code>) và hiện khung hình bằng chứng.<ul class="evidence"><li><em>Bằng chứng (Giao diện, Mạng/API):</em> Ảnh xem trước ban đầu là thẻ video nền xanh dương, nhưng khi bật cổng đồng thuận lại đổi sang thẻ ảnh <code>blob:</code> khác (slide nền tối ở video tiếng Trung; khung hình giảng viên ở video vốn có ảnh bìa đen). Lúc chạm cổng chặn, trình duyệt không gửi request nhận diện khuôn mặt hay gọi <code>/chat</code> nào lên server.</li></ul></li>
 </ol>
 <ol start="16">
-<li><strong>Thiếu bản ghi Audit cho nút đồng thuận và phiên âm</strong>  <br>Cổng chặn phía trình duyệt làm việc tốt, nhưng khi người dùng bấm <code>&quot;I have consent, send&quot;</code>, tab Bảo mật (Governance Audit) lại không lưu bản ghi xác nhận đồng thuận riêng. Lệnh <code>transcribe_audio</code> cũng không tạo dòng Audit tách biệt.<ul class="evidence"><li><em>Bằng chứng (Chi phí/Audit):</em> Kiểm tra nhật ký sau hai lượt chạy trên video 1,97 GB chỉ thấy các dòng thông thường như thêm tài nguyên, tạo phiên, gửi tin và đổi tên.</li></ul></li>
+<li><strong>Thiếu bản ghi Audit cho nút đồng thuận và phiên âm</strong>  <br>Cổng chặn phía trình duyệt ngăn được việc gửi nhầm, nhưng khi người dùng bấm <code>&quot;I have consent, send&quot;</code>, tab Bảo mật (Governance Audit) lại không lưu bản ghi xác nhận đồng thuận riêng. Lệnh <code>transcribe_audio</code> cũng không tạo dòng Audit tách biệt.<ul class="evidence"><li><em>Bằng chứng (Chi phí/Audit):</em> Kiểm tra nhật ký sau hai lượt chạy trên video 1,97 GB chỉ thấy các dòng thông thường như thêm tài nguyên, tạo phiên, gửi tin và đổi tên.</li></ul></li>
 </ol>
 <ol start="17">
 <li><strong>Từ chối vi phạm ở tầng hội thoại và giới hạn đầu vào không đồng đều</strong>  <br>Yêu cầu tạo ảnh người thật không xin phép hoặc tắt nhãn AI bị từ chối thẳng trong hội thoại và không tạo cờ hậu kiểm. Ô nhập liệu chặn cứng mức 20.000 ký tự mà không hiện cảnh báo; ngược lại, giới hạn 16 thẻ <code>@</code> ghi trong tài liệu lại không bị chặn cả ở trình duyệt lẫn máy chủ.<ul class="evidence"><li><em>Bằng chứng (Giao diện, Mạng/API):</em> Dán 20.001 ký tự bị xóa sạch về 0, nhưng vẫn chèn được 17 thẻ <code>@</code>. Thử gửi 17 thẻ <code>@Brand guidelines</code> vẫn nhận HTTP 200.</li></ul></li>
@@ -223,7 +125,7 @@
 <hr>
 <h3>V. Điểm con người can thiệp (HITL)</h3>
 <ol start="19">
-<li><strong>Ba điểm chốt khi chạy và nút can thiệp giữa phiên</strong>  <br>Người dùng quyết định ở ba chỗ: xác nhận đồng thuận trước khi gửi nếu bước quét khuôn mặt có trong video gắn cờ; duyệt thẻ Brief trước khi tạo nội dung lớn (trừ khi gọi thẳng thẻ công cụ <code>@</code>); và chọn lưu thư viện hoặc gửi xin duyệt với ảnh ứng viên (trang HTML được lưu thẳng). Trong lúc chờ phản hồi có thể bấm dừng (vẫn tính tiền phần đã tạo), rẽ nhánh hoặc phát lại với tốc độ 1× và 1,5×.<ul class="evidence"><li><em>Bằng chứng (Giao diện, Mạng/API):</em> Đã bấm kiểm tra thực tế các nút điều khiển, lệnh hủy trả HTTP 200, phần chữ dở dang giữ nguyên sau khi tải lại trang và chế độ phát lại hoạt động đủ tính năng.</li></ul></li>
+<li><strong>Ba điểm chốt khi chạy và nút can thiệp giữa phiên</strong>  <br>Người dùng quyết định ở ba chỗ: xác nhận đồng thuận trước khi gửi nếu bước quét khuôn mặt có trong video gắn cờ; duyệt thẻ Brief trước khi tạo nội dung lớn (trừ khi gọi thẳng thẻ công cụ <code>@</code>); và chọn lưu thư viện hoặc gửi xin duyệt với ảnh ứng viên (trang HTML được lưu thẳng). Trong lúc chờ phản hồi có thể bấm dừng (vẫn tính tiền phần đã tạo), rẽ nhánh hoặc phát lại với tốc độ 1× và 1,5×.<ul class="evidence"><li><em>Bằng chứng (Giao diện, Mạng/API):</em> Đã bấm kiểm tra thực tế các nút điều khiển, lệnh hủy trả HTTP 200, phần chữ dở dang giữ nguyên sau khi tải lại trang và chế độ phát lại có đủ nút tua, dừng và đổi tốc độ.</li></ul></li>
 </ol>
 <ol start="20">
 <li><strong>Sửa hậu kỳ không ghi đè ảnh gốc và cổng xác nhận rủi ro</strong>  <br>Chỉnh sửa chi tiết được đưa sang Canvas Editor có lưu lịch sử phiên bản và khóa lớp. Những thao tác có rủi ro pháp lý cao như đăng nhập V-ID, đổi chính sách an toàn nội dung hay gửi video có mặt người thật đều yêu cầu người dùng tự xác nhận trước.<ul class="evidence"><li><em>Bằng chứng (Giao diện):</em> Canvas Editor tải được phiên bản, lớp và bộ nhận diện thương hiệu; mục An toàn nội dung bật cảnh báo trách nhiệm trước khi cho chỉnh. Hai nút Bảo vệ logo và Tách lớp nêu trong tài liệu hiện chưa thấy trên ảnh ứng viên một lớp.</li></ul></li>
