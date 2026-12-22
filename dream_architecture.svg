@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 850" width="1440" height="850" font-family="'Segoe UI', 'Inter', Arial, sans-serif">
+  <defs>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#C8641E"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7E3AF2"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1E8E5A"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#52525B"/>
+    </marker>
+    <marker id="arr-pink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#C0266A"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .title { font-size: 22px; font-weight: 700; fill: #18181B; letter-spacing: -0.2px; }
+      .zone-title { font-size: 15.5px; font-weight: 700; fill: #18181B; }
+      .node-title { font-size: 13.5px; font-weight: 700; fill: #18181B; }
+      .node-sub { font-size: 11px; fill: #52525B; }
+      .lbl { font-size: 10.2px; font-weight: 600; }
+      .note { font-size: 11px; fill: #4B5563; }
+      .legend-title { font-size: 14px; font-weight: 700; fill: #18181B; }
+      .legend-text { font-size: 12px; fill: #27272A; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1440" height="850" fill="#FFFFFF"/>
+
+  <!-- Main Header -->
+  <text x="28" y="34" class="title">Kiến trúc tổng thể: Vita Dream Agent Harness (codename: pam)</text>
+  <text x="1412" y="34" text-anchor="end" class="node-sub" font-size="11.5">Khảo sát thực nghiệm · dream.vita.day</text>
+
+  <!-- ==================== ZONE CONTAINERS ==================== -->
+  <!-- Zone 1: Trình duyệt & Tiền kiểm -->
+  <rect x="145" y="92" width="318" height="278" rx="14" fill="#FAF6EE" stroke="#7A7A7A" stroke-width="1.2"/>
+  <text x="163" y="118" class="zone-title">1 · Trình duyệt &amp; Tiền kiểm</text>
+
+  <!-- Zone 2: Điều phối (pam) -->
+  <rect x="485" y="92" width="315" height="278" rx="14" fill="#FDF5EC" stroke="#7A7A7A" stroke-width="1.2"/>
+  <text x="503" y="118" class="zone-title">2 · Điều phối (pam)</text>
+
+  <!-- Zone 3: Mô hình AI -->
+  <rect x="822" y="92" width="303" height="278" rx="14" fill="#F7F4FC" stroke="#7A7A7A" stroke-width="1.2"/>
+  <text x="840" y="118" class="zone-title">3 · Mô hình AI</text>
+
+  <!-- Zone 6: Quan sát & Quản trị -->
+  <rect x="1147" y="92" width="265" height="278" rx="14" fill="#F1F9F5" stroke="#7A7A7A" stroke-width="1.2"/>
+  <text x="1165" y="118" class="zone-title">6 · Quan sát &amp; Quản trị</text>
+
+  <!-- Zone 4: Thực thi & Công cụ -->
+  <rect x="145" y="418" width="980" height="136" rx="14" fill="#FFFBE8" stroke="#7A7A7A" stroke-width="1.2"/>
+  <text x="163" y="443" class="zone-title">4 · Thực thi &amp; Công cụ</text>
+
+  <!-- Zone 5: Dữ liệu & Lưu trữ -->
+  <rect x="145" y="596" width="980" height="226" rx="14" fill="#F2F7FD" stroke="#7A7A7A" stroke-width="1.2"/>
+  <text x="163" y="622" class="zone-title">5 · Dữ liệu &amp; Lưu trữ</text>
+
+  <!-- ==================== EXTERNAL ACTORS (LEFT) ==================== -->
+  <g transform="translate(66, 174)">
+    <circle cx="0" cy="-16" r="7.5" fill="none" stroke="#18181B" stroke-width="1.8"/>
+    <path d="M -13 2 C -13 -6, 13 -6, 13 2" fill="none" stroke="#18181B" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="-13" cy="-11" r="5" fill="none" stroke="#52525B" stroke-width="1.5"/>
+    <circle cx="13" cy="-11" r="5" fill="none" stroke="#52525B" stroke-width="1.5"/>
+    <text x="0" y="21" text-anchor="middle" class="node-title">Người dùng</text>
+    <text x="0" y="37" text-anchor="middle" class="node-sub">V-ID · RBAC</text>
+  </g>
+
+  <g transform="translate(66, 488)">
+    <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#18181B"/>
+    <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">MCP</text>
+    <text x="0" y="35" text-anchor="middle" class="node-title">Trợ lý ngoài</text>
+    <text x="0" y="51" text-anchor="middle" class="node-sub">Claude / ChatGPT</text>
+  </g>
+
+  <!-- ==================== ZONE 1 NODES ==================== -->
+  <g transform="translate(226, 174)">
+    <rect x="-20" y="-16" width="40" height="28" rx="5" fill="#18181B"/>
+    <rect x="-16" y="-12" width="32" height="20" rx="3" fill="#3B82F6"/>
+    <rect x="-12" y="-8" width="12" height="4" rx="1" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="-12" y="-2" width="24" height="3" rx="1" fill="#FFFFFF" opacity="0.7"/>
+    <rect x="-12" y="3" width="18" height="3" rx="1" fill="#FFFFFF" opacity="0.5"/>
+    <text x="0" y="29" text-anchor="middle" class="node-title">Giao diện Dream</text>
+    <text x="0" y="44" text-anchor="middle" class="node-sub">Chat · Canvas · Workflow</text>
+  </g>
+
+  <g transform="translate(384, 172)">
+    <circle cx="0" cy="-2" r="18" fill="#F97316"/>
+    <path d="M -8 -9 L -4 -9 M 4 -9 L 8 -9 M -8 5 L -4 5 M 4 5 L 8 5 M -9 -8 L -9 -4 M 9 -8 L 9 -4 M -9 4 L -9 1 M 9 4 L 9 1" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="-3.5" cy="-3" r="1.4" fill="#FFFFFF"/>
+    <circle cx="3.5" cy="-3" r="1.4" fill="#FFFFFF"/>
+    <path d="M -4 1.5 Q 0 4.5 4 1.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="0" y="28" text-anchor="middle" class="node-title" font-size="12.5">Quét khuôn mặt</text>
+    <text x="0" y="42" text-anchor="middle" class="node-title" font-size="12">có trong video</text>
+    <text x="0" y="56" text-anchor="middle" class="node-sub" font-size="10.2">Client-side blob · đa khung</text>
+  </g>
+
+  <g transform="translate(226, 296)">
+    <path d="M 0 -20 L 16 -13 L 16 1 C 16 10 8 16 0 20 C -8 16 -16 10 -16 1 L -16 -13 Z" fill="#1E8E5A"/>
+    <path d="M -6.5 0 L -2 4.5 L 7 -5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">Cổng đồng thuận</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">Chặn trước /chat</text>
+  </g>
+
+  <g transform="translate(384, 296)">
+    <rect x="-17" y="-17" width="34" height="34" rx="8" fill="#0F766E"/>
+    <rect x="-9" y="-9" width="7" height="18" rx="2" fill="#FFFFFF"/>
+    <rect x="2" y="-9" width="7" height="18" rx="2" fill="#FFFFFF"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">Duyệt &amp; Hủy</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">Brief · Replay · Stop</text>
+  </g>
+
+  <!-- ==================== ZONE 2 NODES ==================== -->
+  <g transform="translate(563, 174)">
+    <rect x="-24" y="-13" width="48" height="24" rx="12" fill="#143D37"/>
+    <circle cx="-8" cy="-1" r="2.6" fill="#FFFFFF"/>
+    <circle cx="8" cy="-1" r="2.6" fill="#FFFFFF"/>
+    <path d="M -4 4 L 0 0 L 4 4" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="0" y="29" text-anchor="middle" class="node-title">dream-api</text>
+    <text x="0" y="44" text-anchor="middle" class="node-sub">SSE v1 · Máy trạng thái</text>
+  </g>
+
+  <g transform="translate(722, 174)">
+    <rect x="-18" y="-18" width="36" height="36" rx="8" fill="#C8641E"/>
+    <path d="M -9 0 L -2 0 M -2 0 L 6 -7 M -2 0 L 6 7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="8" cy="-7" r="2.3" fill="#FFFFFF"/>
+    <circle cx="8" cy="7" r="2.3" fill="#FFFFFF"/>
+    <text x="0" y="29" text-anchor="middle" class="node-title">Định tuyến lệnh</text>
+    <text x="0" y="44" text-anchor="middle" class="node-sub">Phân luồng tĩnh 2 shell</text>
+  </g>
+
+  <g transform="translate(563, 296)">
+    <rect x="-18" y="-18" width="36" height="36" rx="8" fill="#D97706"/>
+    <circle cx="-8" cy="-6" r="3.5" fill="#FFFFFF"/>
+    <circle cx="8" cy="-6" r="3.5" fill="#FFFFFF"/>
+    <circle cx="0" cy="8" r="3.5" fill="#FFFFFF"/>
+    <path d="M -5 -6 L 5 -6 M -6 -3 L -1 5 M 6 -3 L 1 5" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">Workflow DAG</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">12 bước · cộng tác</text>
+  </g>
+
+  <g transform="translate(722, 296)">
+    <circle cx="0" cy="-2" r="18" fill="#2563EB"/>
+    <path d="M -6 -2 L 4 -2 M 1 -7 L 6 -2 L 1 3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">Gợi ý bước tiếp</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">Long-poll 12s</text>
+  </g>
+
+  <!-- ==================== ZONE 3 NODES ==================== -->
+  <g transform="translate(904, 174)">
+    <rect x="-19" y="-17" width="38" height="34" rx="8" fill="#6D28D9"/>
+    <path d="M -10 -7 L 10 -7 M -10 -1 L 6 -1 M -10 5 L 2 5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="9" cy="6" r="3.2" fill="#C4B5FD"/>
+    <text x="0" y="29" text-anchor="middle" class="node-title">Chat &amp; Vision</text>
+    <text x="0" y="44" text-anchor="middle" class="node-sub">Auto → Sonnet 5.5 · GPT · Grok</text>
+  </g>
+
+  <g transform="translate(1050, 174)">
+    <rect x="-19" y="-17" width="38" height="34" rx="8" fill="#7C3AED"/>
+    <path d="M -11 8 L -3 -2 L 3 4 L 7 -1 L 12 8 Z" fill="#FFFFFF"/>
+    <circle cx="-6" cy="-7" r="2.8" fill="#FDE68A"/>
+    <text x="0" y="29" text-anchor="middle" class="node-title">Tạo Ảnh / Video</text>
+    <text x="0" y="44" text-anchor="middle" class="node-sub">Seedream · Wan · Veo</text>
+  </g>
+
+  <g transform="translate(904, 296)">
+    <rect x="-19" y="-17" width="38" height="34" rx="8" fill="#5B21B6"/>
+    <rect x="-9" y="-5" width="3" height="10" rx="1.5" fill="#FFFFFF"/>
+    <rect x="-3.5" y="-10" width="3" height="20" rx="1.5" fill="#FFFFFF"/>
+    <rect x="2" y="-7" width="3" height="14" rx="1.5" fill="#FFFFFF"/>
+    <rect x="7.5" y="-4" width="3" height="8" rx="1.5" fill="#FFFFFF"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">Phiên âm</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">ElevenLabs Scribe v2</text>
+  </g>
+
+  <g transform="translate(1050, 296)">
+    <rect x="-19" y="-17" width="38" height="34" rx="8" fill="#8B5CF6"/>
+    <path d="M -8 -6 L 4 -6 M 1 -10 L 5 -6 L 1 -2 M 8 6 L -4 6 M -1 2 L -5 6 L -1 10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">Lớp chuyển đổi</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">2048px · WebP dedup</text>
+  </g>
+
+  <!-- ==================== ZONE 6 NODES ==================== -->
+  <g transform="translate(1214, 174)">
+    <rect x="-17" y="-18" width="34" height="36" rx="7" fill="#BE185D"/>
+    <path d="M -8 -8 L 8 -8 M -8 -2 L 8 -2 M -8 4 L 3 4" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="7" cy="6" r="4" fill="#FDE047"/>
+    <text x="0" y="29" text-anchor="middle" class="node-title">Audit Log</text>
+    <text x="0" y="44" text-anchor="middle" class="node-sub">Hash-chained · RBAC</text>
+  </g>
+
+  <g transform="translate(1344, 174)">
+    <circle cx="0" cy="-1" r="18" fill="#059669"/>
+    <text x="0" y="5" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">◎</text>
+    <text x="0" y="29" text-anchor="middle" class="node-title">Kế toán Credit</text>
+    <text x="0" y="44" text-anchor="middle" class="node-sub">5 chữ số thập phân</text>
+  </g>
+
+  <g transform="translate(1214, 296)">
+    <path d="M 0 -20 L 16 -13 L 16 1 C 16 10 8 16 0 20 C -8 16 -16 10 -16 1 L -16 -13 Z" fill="#047857"/>
+    <rect x="-5" y="-5" width="10" height="9" rx="2" fill="#FFFFFF"/>
+    <path d="M -3 -5 L -3 -8 C -3 -11 3 -11 3 -8 L 3 -5" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">An toàn nội dung</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">Policy · Findings</text>
+  </g>
+
+  <g transform="translate(1344, 296)">
+    <circle cx="0" cy="-1" r="18" fill="#E11D48"/>
+    <path d="M -11 1 L -5 1 L -2 -7 L 2 6 L 5 -2 L 11 -2" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="34" text-anchor="middle" class="node-title">Telemetry</text>
+    <text x="0" y="49" text-anchor="middle" class="node-sub">Track · Replay</text>
+  </g>
+
+  <!-- ==================== ZONE 4 NODES ==================== -->
+  <g transform="translate(278, 488)">
+    <rect x="-22" y="-17" width="44" height="34" rx="7" fill="#334155"/>
+    <text x="0" y="4" text-anchor="middle" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#FDE047">ro&gt;_</text>
+    <text x="0" y="35" text-anchor="middle" class="node-title">Shell chỉ đọc</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">/resources · 170B stub</text>
+  </g>
+
+  <g transform="translate(524, 488)">
+    <rect x="-22" y="-17" width="44" height="34" rx="7" fill="#6D28D9"/>
+    <text x="0" y="4" text-anchor="middle" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#FFFFFF">ARM</text>
+    <text x="0" y="35" text-anchor="middle" class="node-title">Sandbox ARM64</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">2 vCPU · 7.8G RAM · 8.8G ổ</text>
+  </g>
+
+  <g transform="translate(766, 488)">
+    <rect x="-22" y="-17" width="44" height="34" rx="7" fill="#B45309"/>
+    <path d="M -11 -6 L -4 0 L -11 6 M 0 6 L 11 6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="0" y="35" text-anchor="middle" class="node-title">CLI &amp; Tự kiểm thử</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">ffmpeg · pdftotext · browser</text>
+  </g>
+
+  <g transform="translate(998, 488)">
+    <rect x="-22" y="-17" width="44" height="34" rx="7" fill="#18181B"/>
+    <text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">MCP</text>
+    <text x="0" y="35" text-anchor="middle" class="node-title">MCP &amp; Connectors</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">/api/mcp · 19 UI / 16 VFS</text>
+  </g>
+
+  <!-- ==================== ZONE 5 NODES ==================== -->
+  <g transform="translate(232, 682)">
+    <rect x="-19" y="-18" width="38" height="36" rx="7" fill="#DC2626"/>
+    <path d="M -10 -7 L 10 -7 L 8 10 L -8 10 Z" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">S3</text>
+    <text x="0" y="35" text-anchor="middle" class="node-title">S3 Singapore</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">Tải thẳng · tệp 2GB+</text>
+  </g>
+
+  <g transform="translate(392, 682)">
+    <rect x="-19" y="-18" width="38" height="36" rx="7" fill="#0284C7"/>
+    <circle cx="0" cy="-1" r="10" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <ellipse cx="0" cy="-1" rx="4.5" ry="10" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+    <line x1="-10" y1="-1" x2="10" y2="-1" stroke="#FFFFFF" stroke-width="1.4"/>
+    <text x="0" y="35" text-anchor="middle" class="node-title">CloudFront CDN</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">HTTP 206 · WebP</text>
+  </g>
+
+  <g transform="translate(556, 682)">
+    <ellipse cx="0" cy="-10" rx="16" ry="6" fill="#2563EB"/>
+    <path d="M -16 -10 L -16 8 C -16 12 16 12 16 8 L 16 -10" fill="#3B82F6"/>
+    <ellipse cx="0" cy="-10" rx="16" ry="6" fill="#60A5FA"/>
+    <path d="M -16 -1 C -16 3 16 3 16 -1" fill="none" stroke="#DBEAFE" stroke-width="1.4"/>
+    <text x="0" y="35" text-anchor="middle" class="node-title">CSDL Trạng thái</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">Phiên · Sự kiện · Credit</text>
+  </g>
+
+  <g transform="translate(718, 682)">
+    <rect x="-18" y="-17" width="36" height="34" rx="7" fill="#0D9488"/>
+    <path d="M -9 -6 L 9 -6 M -9 0 L 9 0 M -9 6 L 3 6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <text x="0" y="35" text-anchor="middle" class="node-title">Ghi chú cá nhân</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">Push server · rác 30d</text>
+  </g>
+
+  <g transform="translate(882, 682)">
+    <rect x="-18" y="-17" width="36" height="34" rx="7" fill="#4F46E5"/>
+    <path d="M -8 -8 L 8 -8 L 8 9 L -8 9 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M -4 -3 L 4 -3 M -4 2 L 4 2" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="0" y="35" text-anchor="middle" class="node-title">Hồ sơ &amp; Kỹ năng</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">Guidelines · SKILL.md</text>
+  </g>
+
+  <g transform="translate(1042, 682)">
+    <rect x="-18" y="-17" width="36" height="34" rx="7" fill="#0F766E"/>
+    <rect x="-10" y="-9" width="20" height="12" rx="2" fill="#FFFFFF" opacity="0.9"/>
+    <rect x="-10" y="5" width="12" height="4" rx="1.5" fill="#99F6E4"/>
+    <text x="0" y="35" text-anchor="middle" class="node-title">Hàng chờ Ứng viên</text>
+    <text x="0" y="50" text-anchor="middle" class="node-sub">Canvas · Phê duyệt</text>
+  </g>
+
+  <!-- Footnote inside Zone 5 -->
+  <line x1="175" y1="756" x2="1095" y2="756" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="635" y="780" text-anchor="middle" class="note">Không chạy OCR, RAG hay chuyển mã sẵn khi tải tệp lên S3; Shell chỉ đọc giữ tệp con trỏ ~170 byte.</text>
+  <text x="635" y="799" text-anchor="middle" class="note">Khi bật Sandbox, tệp video gốc (ví dụ 1,97 GB) được chép thẳng lên ổ overlay 8,8 GB (còn 3,8 GB trống) · /opt/whisper là Python 3.13 (không chứa model Whisper).</text>
+
+  <!-- ==================== LEGEND & SUMMARY ==================== -->
+  <rect x="1147" y="418" width="265" height="248" rx="14" fill="#FFFFFF" stroke="#7A7A7A" stroke-width="1.2"/>
+  <text x="1169" y="446" class="legend-title">Legend</text>
+
+  <line x1="1169" y1="473" x2="1220" y2="473" stroke="#C8641E" stroke-width="2.1" marker-end="url(#arr-orange)"/>
+  <text x="1234" y="477" class="legend-text">Yêu cầu, công cụ</text>
+
+  <line x1="1169" y1="504" x2="1220" y2="504" stroke="#7E3AF2" stroke-width="2.1" marker-end="url(#arr-purple)"/>
+  <text x="1234" y="508" class="legend-text">Gọi mô hình AI</text>
+
+  <line x1="1169" y1="535" x2="1220" y2="535" stroke="#1E8E5A" stroke-width="2.1" marker-end="url(#arr-green)"/>
+  <text x="1234" y="539" class="legend-text">Đồng thuận, HITL</text>
+
+  <line x1="1169" y1="566" x2="1220" y2="566" stroke="#52525B" stroke-width="2.1" marker-end="url(#arr-gray)"/>
+  <text x="1234" y="570" class="legend-text">Dữ liệu, tệp gốc</text>
+
+  <line x1="1169" y1="597" x2="1220" y2="597" stroke="#C0266A" stroke-width="2.1" marker-end="url(#arr-pink)"/>
+  <text x="1234" y="601" class="legend-text">Audit, Telemetry</text>
+
+  <line x1="1169" y1="628" x2="1220" y2="628" stroke="#2563EB" stroke-width="2.1" marker-end="url(#arr-blue)"/>
+  <text x="1234" y="632" class="legend-text">Phản hồi, tự kiểm tra</text>
+
+  <text x="1154" y="704" font-size="13.5" font-weight="700" fill="#18181B">Mọi yêu cầu hội thoại &amp; công cụ</text>
+  <text x="1154" y="723" font-size="13.5" font-weight="700" fill="#18181B">đều đi qua vòng lặp pam (SSE v1).</text>
+  <text x="1154" y="751" class="note">Quét khuôn mặt có trong video chạy</text>
+  <text x="1154" y="768" class="note">cục bộ bằng blob URL ngay trên trình</text>
+  <text x="1154" y="785" class="note">duyệt trước khi gọi máy chủ. Phiên âm</text>
+  <text x="1154" y="802" class="note">qua ElevenLabs Scribe v2 (~4,44 cr/phút).</text>
+
+  <!-- ==================== CLEAN ORTHOGONAL ARROWS (ZERO OVERLAP) ==================== -->
+
+  <!-- Top Highway 1 (y=52): Audit / Credit / Telemetry -->
+  <path d="M 552 92 L 552 52 L 1214 52 L 1214 148" fill="none" stroke="#C0266A" stroke-width="1.8" marker-end="url(#arr-pink)"/>
+  <rect x="640" y="44" width="142" height="16" rx="4" fill="#FFFFFF"/>
+  <text x="711" y="55" text-anchor="middle" class="lbl" fill="#C0266A">Audit · Credit · Telemetry</text>
+
+  <!-- Top Highway 2 (y=72): Tạo Ảnh xong -> soi ảnh pha 2 -->
+  <path d="M 1050 149 L 1050 72 L 568 72 L 568 148" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+  <rect x="822" y="64" width="132" height="16" rx="4" fill="#FFFFFF"/>
+  <text x="888" y="75" text-anchor="middle" class="lbl" fill="#2563EB">Xong → soi ảnh pha 2</text>
+
+  <!-- Người dùng -> Giao diện Dream -->
+  <path d="M 92 174 L 198 174" fill="none" stroke="#C8641E" stroke-width="1.9" marker-end="url(#arr-orange)"/>
+  <rect x="108" y="157" width="32" height="14" rx="3" fill="#FFFFFF"/>
+  <text x="124" y="167" text-anchor="middle" class="lbl" fill="#C8641E">V-ID</text>
+
+  <!-- Zone 1 internal: Giao diện -> Quét khuôn mặt -> Cổng đồng thuận -->
+  <path d="M 252 174 L 358 174" fill="none" stroke="#1E8E5A" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="285" y="157" width="36" height="14" rx="3" fill="#FAF6EE"/>
+  <text x="303" y="167" text-anchor="middle" class="lbl" fill="#1E8E5A">blob</text>
+
+  <path d="M 384 234 L 384 245 L 226 245 L 226 268" fill="none" stroke="#1E8E5A" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <rect x="275" y="237" width="54" height="15" rx="3" fill="#FAF6EE"/>
+  <text x="302" y="248" text-anchor="middle" class="lbl" fill="#1E8E5A">gắn cờ</text>
+
+  <!-- Zone 1 -> Zone 2: Cổng đồng thuận -> dream-api (via bottom-free aisle y=260 -> x=474) -->
+  <path d="M 252 296 L 306 296 L 306 260 L 474 260 L 474 174 L 533 174" fill="none" stroke="#C8641E" stroke-width="1.9" marker-end="url(#arr-orange)"/>
+  <rect x="454" y="198" width="40" height="14" rx="3" fill="#FFFFFF"/>
+  <text x="474" y="208" text-anchor="middle" class="lbl" fill="#C8641E">/chat</text>
+
+  <!-- Zone 1 -> Zone 2: Duyệt & Hủy -> dream-api (clean y=296 -> x=474 -> y=218) -->
+  <path d="M 410 296 L 474 296 L 474 270 L 542 270 L 542 225" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arr-blue)"/>
+  <rect x="424" y="262" width="96" height="14" rx="3" fill="#FFFFFF"/>
+  <text x="472" y="272" text-anchor="middle" class="lbl" fill="#2563EB">Approve / Cancel</text>
+
+  <!-- Zone 2 internal -->
+  <path d="M 594 174 L 696 174" fill="none" stroke="#C8641E" stroke-width="1.9" marker-end="url(#arr-orange)"/>
+  <path d="M 563 268 L 563 226" fill="none" stroke="#C8641E" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <path d="M 605 224 L 605 248 L 722 248 L 722 268" fill="none" stroke="#2563EB" stroke-width="1.7" marker-end="url(#arr-blue)"/>
+  <rect x="642" y="240" width="58" height="14" rx="3" fill="#FDF5EC"/>
+  <text x="671" y="250" text-anchor="middle" class="lbl" fill="#2563EB">next-step</text>
+
+  <!-- Zone 2 -> Zone 3: dream-api -> Chat & Vision -->
+  <path d="M 588 156 L 588 134 L 904 134 L 904 150" fill="none" stroke="#7E3AF2" stroke-width="1.9" marker-end="url(#arr-purple)"/>
+  <rect x="752" y="126" width="56" height="15" rx="3" fill="#FFFFFF"/>
+  <text x="780" y="137" text-anchor="middle" class="lbl" fill="#7E3AF2">LLM API</text>
+
+  <!-- Zone 3 internal -->
+  <path d="M 930 174 L 1023 174" fill="none" stroke="#7E3AF2" stroke-width="1.8" marker-end="url(#arr-purple)"/>
+  <path d="M 1050 226 L 1050 270" fill="none" stroke="#7E3AF2" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <path d="M 1022 296 L 930 296" fill="none" stroke="#7E3AF2" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+
+  <!-- Zone 2 -> Zone 4: Định tuyến lệnh down clean center aisle x=642 -->
+  <path d="M 722 225 L 722 234 L 642 234 L 642 396 L 348 396 L 348 478 L 310 478" fill="none" stroke="#C8641E" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="372" y="388" width="84" height="16" rx="4" fill="#FFFFFF"/>
+  <text x="414" y="399" text-anchor="middle" class="lbl" fill="#C8641E">lệnh chỉ đọc</text>
+
+  <path d="M 642 396 L 524 396 L 524 463" fill="none" stroke="#C8641E" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="540" y="388" width="88" height="16" rx="4" fill="#FFFFFF"/>
+  <text x="584" y="399" text-anchor="middle" class="lbl" fill="#C8641E">lệnh ghi / CLI</text>
+
+  <!-- Zone 4 internal: Sandbox -> CLI & Tự kiểm thử -->
+  <path d="M 552 488 L 737 488" fill="none" stroke="#C8641E" stroke-width="1.7" marker-end="url(#arr-orange)"/>
+
+  <!-- Zone 4 -> Zone 3: CLI -> Phiên âm (audio 20s) -->
+  <path d="M 766 462 L 766 396 L 904 396 L 904 352" fill="none" stroke="#7E3AF2" stroke-width="1.7" marker-end="url(#arr-purple)"/>
+  <rect x="794" y="388" width="68" height="16" rx="4" fill="#FFFFFF"/>
+  <text x="828" y="399" text-anchor="middle" class="lbl" fill="#7E3AF2">audio 20s</text>
+
+  <!-- Giao diện -> S3 Singapore (PUT thẳng along left margin, clear of "Chat" label) -->
+  <path d="M 200 182 L 154 182 L 154 226 L 118 226 L 118 682 L 204 682" fill="none" stroke="#52525B" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+  <rect x="82" y="616" width="68" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="116" y="628" text-anchor="middle" class="lbl" fill="#52525B">PUT thẳng</text>
+
+  <!-- Trợ lý ngoài -> MCP & Connectors (bottom gutter y=584, completely below Zone 4) -->
+  <path d="M 94 488 L 128 488 L 128 584 L 998 584 L 998 548" fill="none" stroke="#C8641E" stroke-width="1.8" marker-end="url(#arr-orange)"/>
+  <rect x="136" y="576" width="88" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="180" y="587" text-anchor="middle" class="lbl" fill="#C8641E">OAuth /api/mcp</text>
+
+  <!-- Zone 5 -> Zone 4: S3 -> CloudFront, S3 -> Shell (stub) & Sandbox (1,9G) -->
+  <path d="M 260 682 L 364 682" fill="none" stroke="#52525B" stroke-width="1.8" marker-end="url(#arr-gray)"/>
+  <path d="M 232 655 L 232 567 L 278 567 L 278 546" fill="none" stroke="#52525B" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-gray)"/>
+  <path d="M 232 567 L 524 567 L 524 546" fill="none" stroke="#52525B" stroke-width="1.7" marker-end="url(#arr-gray)"/>
+  <rect x="358" y="559" width="76" height="15" rx="3" fill="#FFFFFF"/>
+  <text x="396" y="570" text-anchor="middle" class="lbl" fill="#52525B">1,9G / stub</text>
+
+  <!-- Hồ sơ & Kỹ năng -> Shell chỉ đọc (via y=574? No, keep inside Zone 5 top y=604 -> x=298 -> up!) -->
+  <path d="M 882 654 L 882 570 L 298 570 L 298 546" fill="none" stroke="#52525B" stroke-width="1.4" opacity="0.65" marker-end="url(#arr-gray)"/>
+  <rect x="650" y="562" width="118" height="15" rx="3" fill="#FFFFFF"/>
+  <text x="709" y="573" text-anchor="middle" class="lbl" fill="#52525B">Guidelines · SKILL.md</text>
+
+  <!-- CSDL Trạng thái -> dream-api (via far right gutter x=1136 and clear lower rail y=408) -->
+  <path d="M 556 654 L 556 610 L 1136 610 L 1136 408 L 626 408 L 626 225" fill="none" stroke="#52525B" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.72" marker-end="url(#arr-gray)"/>
+  <rect x="656" y="602" width="112" height="15" rx="3" fill="#F2F7FD"/>
+  <text x="712" y="613" text-anchor="middle" class="lbl" fill="#52525B">Push ghi chú &amp; seq</text>
+
+  <!-- Zone 6 internal arrows -->
+  <path d="M 1244 174 L 1316 174" fill="none" stroke="#C0266A" stroke-width="1.5" marker-end="url(#arr-pink)"/>
+  <path d="M 1214 225 L 1214 268" fill="none" stroke="#1E8E5A" stroke-width="1.5" marker-end="url(#arr-green)"/>
+  <path d="M 1344 225 L 1344 268" fill="none" stroke="#C0266A" stroke-width="1.5" marker-end="url(#arr-pink)"/>
+</svg>

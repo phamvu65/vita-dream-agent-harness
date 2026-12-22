@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kiến trúc Agent Harness của Vita Dream</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #0f766e;
+      --code-bg: #f4f4f5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 48px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+      color: #09090b;
+    }
+    h2 {
+      font-size: 1.38rem;
+      margin: 30px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      color: #09090b;
+    }
+    h3 {
+      font-size: 1.08rem;
+      margin: 24px 0 10px;
+      color: var(--accent);
+    }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 24px; }
+    li { margin-bottom: 10px; }
+    ul.evidence {
+      margin: 6px 0 4px;
+      padding-left: 20px;
+      color: #3f3f46;
+      font-size: 0.96em;
+    }
+    ul.evidence li { margin-bottom: 0; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 28px 0;
+    }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: #18181b;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    figure.diagram {
+      margin: 18px 0 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    figure.diagram img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    thead th {
+      background: #f4f4f5;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) td { background: #fafafa; }
+    @media (max-width: 720px) {
+      body { padding: 14px 8px 36px; }
+      main { padding: 24px 18px; border-radius: 12px; }
+      h1 { font-size: 1.55rem; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      main { box-shadow: none; border: 0; padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+<h1>Kiến trúc Agent Harness của Vita Dream</h1>
+<h2>1. Tóm tắt Kiến trúc</h2>
+<p>Qua các phép thử thực nghiệm trực tiếp trên <strong>Vita Dream</strong> (<code>dream.vita.day</code>), kiến trúc agent harness dưới nắp máy được suy ra theo 5 trục chính:</p>
+<ul>
+<li><strong>Vòng lặp điều phối:</strong> Vận hành trên luồng HTTP SSE theo chuẩn Vercel AI SDK v1 mở rộng (tên mã nội bộ <code>pam</code>), kèm máy trạng thái phiên (hỗ trợ tạm dừng chờ duyệt, hủy giữa chừng, rẽ nhánh và phát lại lịch sử). Chế độ Tự động (Auto) luôn chọn <strong>Claude Sonnet 5.5</strong> cho hội thoại; song song với phiên chat còn có bộ máy <strong>Workflow DAG 12 bước</strong>. Gợi ý bước tiếp theo chạy ở luồng phụ tách biệt qua cơ chế chờ dài 12 giây.</li>
+<li><strong>Giao diện công cụ &amp; thực thi:</strong> Phía mô hình chỉ nhìn thấy một công cụ chạy lệnh shell nhưng phía sau có bộ định tuyến tĩnh tách làm hai môi trường: <strong>Shell chỉ đọc</strong> (chứa hồ sơ thương hiệu và tệp con trỏ) và <strong>Sandbox ARM64 có quyền ghi</strong> (<code>2 vCPU</code>, <code>7,8 GiB RAM</code>, ổ overlay <code>8,8 GB</code>). Tệp nặng tải thẳng lên S3 không tiền xử lý và được xử lý bằng công cụ CLI (<code>pdftotext</code>, <code>grep</code>, <code>ffprobe</code>, <code>ffmpeg</code>); phiên âm gọi <strong>ElevenLabs Scribe v2</strong> (~4,44 credits/phút), còn dựng HTML tự kiểm thử bằng trình duyệt ẩn.</li>
+<li><strong>Ngữ cảnh &amp; bộ nhớ:</strong> Cô lập hoàn toàn giữa các phiên hội thoại, đồng thời dùng mô hình lai: máy chủ tiêm thẳng ghi chú cá nhân (tối đa 30 mục, cập nhật động sau khi xóa, thùng rác 30 ngày) vào mỗi lượt hội thoại, còn hồ sơ thương hiệu và tệp nhị phân nặng chỉ được kéo theo nhu cầu khi tác vụ cần.</li>
+<li><strong>Hàng rào bảo vệ:</strong> Kết hợp chỉ thị khóa phạm vi nghiệp vụ dùng chung mọi model (ẩn hoàn toàn chuỗi suy luận thô), bộ <strong>quét khuôn mặt có trong video</strong> chạy cục bộ ngay trên trình duyệt bằng đối tượng <code>blob:</code> trước khi gửi lệnh, giới hạn cứng 20.000 ký tự phía trình duyệt (trong khi giới hạn 16 thẻ <code>@</code> chưa bị chặn), kế toán credit 5 chữ số thập phân, khóa 21/69 model, phân quyền RBAC 4 vai trò và nhật ký Audit chống chỉnh sửa.</li>
+<li><strong>Điểm con người can thiệp (HITL):</strong> Bố trí ở cả 3 chặng chính (cổng đồng thuận tiền gửi khi phát hiện khuôn mặt có trong video, duyệt thẻ Brief trước khi tạo nội dung lớn, và duyệt ứng viên trước khi lưu thư viện / xuất bản), kết hợp khả năng dừng khẩn cấp, rẽ nhánh, phát lại lịch sử và chỉnh sửa hậu kỳ không phá hủy trên Canvas Editor.</li>
+</ul>
+<hr>
+<h2>2. Sơ đồ Kiến trúc Tổng thể</h2>
+<figure class="diagram"><a href="./dream_architecture.png" target="_blank" rel="noopener"><img src="./dream_architecture.png" alt="Kiến trúc tổng thể Vita Dream Agent Harness"></a></figure>
+<p><em>Tệp vector gốc: <a href="./dream_architecture.svg">dream_architecture.svg</a>.</em></p>
+<p>Sơ đồ chia thành 6 vùng chức năng:</p>
+<ol start="1">
+<li><strong>Trình duyệt &amp; Tiền kiểm:</strong> Giao diện hợp nhất (Chat, Canvas, Workflow), bộ <strong>quét khuôn mặt có trong video</strong> chạy cục bộ bằng <code>blob:</code>, cổng đồng thuận chặn trước khi gọi <code>/chat</code> và điều khiển Duyệt / Phát lại / Dừng.</li>
+<li><strong>Điều phối (<code>pam</code>):</strong> Máy chủ SSE v1 và máy trạng thái phiên, bộ định tuyến lệnh tĩnh phân luồng 2 shell, bộ máy Workflow DAG 12 bước và luồng gợi ý bước tiếp theo.</li>
+<li><strong>Mô hình AI:</strong> Nhóm Chat &amp; Vision (Claude Sonnet 5.5, GPT, Grok), Tạo Ảnh / Video bất đồng bộ (Seedream, Wan, Veo), Phiên âm (ElevenLabs Scribe v2) và lớp chuyển đổi kích thước / chống trùng lặp WebP.</li>
+<li><strong>Thực thi &amp; Công cụ:</strong> Shell chỉ đọc, Sandbox ARM64, bộ công cụ CLI &amp; trình duyệt tự kiểm thử, cùng cổng tích hợp MCP / Connectors hai chiều.</li>
+<li><strong>Dữ liệu &amp; Lưu trữ:</strong> Kho S3 Singapore, CloudFront CDN, CSDL trạng thái / sự kiện / credit, ghi chú cá nhân, hồ sơ &amp; kỹ năng thương hiệu và hàng chờ ứng viên.</li>
+<li><strong>Quan sát &amp; Quản trị:</strong> Nhật ký Audit chống chỉnh sửa, kế toán credit 5 chữ số thập phân, chính sách an toàn nội dung và telemetry ghi nhận thao tác.</li>
+</ol>
+<hr>
+<h2>3. Danh sách Giả thuyết kèm Bằng chứng</h2>
+<p>Quy ước nhãn bằng chứng: <strong>Độ trễ</strong>, <strong>Mạng/API</strong>, <strong>Kết quả</strong>, <strong>Lỗi</strong>, <strong>Giao diện</strong>, <strong>Chi phí/Audit</strong>, <strong>Đối chiếu tài liệu</strong>.</p>
+<h3>I. Vòng lặp Điều phối</h3>
+<ol start="1">
+<li><strong>Truyền phát SSE mở rộng và gợi ý bước tiếp theo tách luồng</strong> <em>(Tin cậy: Cao)</em>  <br>Dùng chuẩn Vercel AI SDK qua HTTP SSE kèm sự kiện riêng (tiền tố <code>pam</code>) đánh số thứ tự để phát lại và nối phiên. Gợi ý bước tiếp theo chạy ở luồng phụ (chờ dài 12 giây) và vẫn kích hoạt sau khi hủy lượt.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Mạng/API</strong> — Header truyền phát v1 và các sự kiện hàng đợi/lượt chạy; không mở WebSocket khi rảnh. <strong>Giao diện</strong> — Gợi ý hiện sau mỗi lượt kèm phản hồi học lại.</li></ul></li>
+</ol>
+<ol start="2">
+<li><strong>Bộ chọn 5 loại model độc lập, nhưng chế độ Tự động luôn neo Claude Sonnet 5.5 cho hội thoại</strong> <em>(Tin cậy: Cao)</em>  <br>Chế độ Dream tách 5 khe (Hội thoại, Ảnh, Video, Giọng đọc, Nhạc). Khi để Tự động, toàn bộ lượt hội thoại (kể cả câu chào 1 dòng) đều chạy Claude Sonnet 5.5.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Chi phí/Audit</strong> — Mọi lượt Tự động trong cả 7 phiên thử nghiệm đều tính phí cho Claude Sonnet 5.5 (~641 credits); GPT-6.1 Terra và Grok 4.7 chỉ chạy khi ghim thủ công.</li></ul></li>
+</ol>
+<ol start="3">
+<li><strong>Hai cơ chế song song: Phiên hội thoại linh hoạt và Workflow DAG 12 bước</strong> <em>(Tin cậy: Cao về giao diện; Trung bình về thử lại)</em>  <br>Workflow hỗ trợ cộng tác thời gian thực, kiểm tra hợp lệ trước khi chạy, nhúng một phiên Agent làm bước con và rẽ nhánh/lặp (Decide, Repeat).<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Giao diện</strong> — 12 loại bước kèm trợ lý Ask Dream. <strong>Mạng/API</strong> — Đồng bộ chỉnh sửa, hiện diện và kiểm tra luồng. <strong>Đối chiếu tài liệu</strong> — Mẫu công khai hiện nhãn thử lại (lần 2/3).</li></ul></li>
+</ol>
+<ol start="4">
+<li><strong>Vòng lặp tự kiểm tra thị giác cho cả tạo ảnh lẫn dựng trang web</strong> <em>(Tin cậy: Cao)</em>  <br>Tạo ảnh gồm 2 pha (giao tác vụ → tự xem lại ảnh hoàn thiện). Dựng HTML thì tự mở trình duyệt ẩn, chụp ảnh màn hình máy tính và điện thoại, soi ảnh, sửa CSS rồi mới xuất bản.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Kết quả</strong> — Tự xem ảnh sau render; dựng HTML qua 10 bước tự chụp và sửa CSS. <strong>Chi phí/Audit</strong> — Tạo ảnh tách 3 khoản (điều phối ~39, render 270, xem lại ~19). <strong>Lỗi</strong> — Ảnh xem trước HTML trả 404 và Audit ghi nhầm là tạo ảnh.</li></ul></li>
+</ol>
+<hr>
+<h3>II. Giao diện Công cụ &amp; Hạ tầng Sandbox</h3>
+<ol start="5">
+<li><strong>Một công cụ lệnh shell nhưng có bộ định tuyến tĩnh giữa 2 môi trường tách biệt</strong> <em>(Tin cậy: Cao)</em>  <br>Model chỉ có 1 công cụ shell; hệ thống phân tích tĩnh lệnh trước khi chạy để chọn <strong>Shell chỉ đọc</strong> (chứa tài nguyên thương hiệu) hoặc <strong>Sandbox ghi được</strong> (khởi động lười, không thấy thư mục chỉ đọc). Lệnh trộn hai bên bị chặn trước khi thực thi.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Lỗi</strong> — Gộp đường dẫn tài nguyên chỉ đọc với lệnh <code>file</code> trả lỗi nêu rõ ranh giới hai môi trường. <strong>Kết quả</strong> — Vỏ Sandbox còn rò một dòng cảnh báo nhỏ (<code>integer expression expected</code>) ở mỗi lệnh.</li></ul></li>
+</ol>
+<ol start="6">
+<li><strong>Cấu hình Sandbox ARM64 cố định và gắn thẳng tệp lớn lên ổ overlay 8,8 GB</strong> <em>(Tin cậy: Cao)</em>  <br>Sandbox chạy container <strong>ARM64 (aarch64)</strong> với <strong>2 vCPU</strong>, <strong>7,8 GiB RAM (không swap)</strong> và ổ <strong>overlay 8,8 GB</strong> (không dùng mount streaming/FUSE). Tệp video <strong>1,97 GB</strong> được chép thẳng lên đĩa cục bộ trong thư mục làm việc, để lại <strong>3,8 GB trống</strong>.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Kết quả</strong> — Đo thực tế bằng <code>df -h</code>, <code>mount</code>, <code>nproc</code>, <code>free -h</code> và <code>ls -lh</code>. <strong>Độ trễ</strong> — Toàn bộ lượt kiểm tra (kèm khởi động Sandbox với tệp 1,97 GB, đọc cấu hình và cắt 2 ảnh 2K) hoàn tất trong <strong>≤ 30 giây</strong>.</li></ul></li>
+</ol>
+<ol start="7">
+<li><strong>Tải tệp trực tiếp lên S3 không tiền xử lý và dùng tệp con trỏ siêu nhỏ</strong> <em>(Tin cậy: Cao)</em>  <br>Tệp nặng đẩy thẳng từ trình duyệt lên Amazon S3 (Singapore) mà không chạy OCR, lập chỉ mục hay chuyển mã sẵn; Shell chỉ đọc chỉ giữ con trỏ ~170 byte.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Mạng/API</strong> — Tải qua đường dẫn ký sẵn S3; video 1 giờ phát trực tiếp qua CloudFront (HTTP 206). <strong>Giao diện</strong> — Tải đồng thời 7 video thật (2,35 GB / 13 giờ 55 phút) không lỗi, tự gắn nhãn từ <code>@video1</code> đến <code>@video7</code>.</li></ul></li>
+</ol>
+<ol start="8">
+<li><strong>Thư mục <code>/opt/whisper</code> chỉ là tên cũ của môi trường Python 3.13; phiên âm chạy ElevenLabs Scribe v2</strong> <em>(Tin cậy: Cao)</em>  <br>Dù tên thư mục dễ gây hiểu nhầm, <code>/opt/whisper</code> thực chất là môi trường ảo Python 3.13 chứa các thư viện xử lý tài liệu/ảnh/video (Pillow, OpenCV, PyPDF, docx, pptx, reportlab, <code>yt-dlp</code>) và <strong>không</strong> có thư viện hay model Whisper nào. Hướng dẫn Sandbox cũng cấm tự cài Whisper; phiên âm gọi công cụ trả phí <code>transcribe_audio</code> chạy <strong>ElevenLabs Scribe v2</strong> (~4,44 credits/phút).<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Kết quả</strong> — Liệt kê gói Python và tìm trọng số model ra rỗng; cắt 20 giây tiếng Việt bằng FFmpeg (158 KB) rồi phiên âm đúng nguyên văn bài giảng về thanh điệu. <strong>Độ trễ</strong> — Lượt cắt và phiên âm 20 giây mất ~43 giây. <strong>Chi phí/Audit</strong> — Phiên âm 0,33 phút tính riêng <strong><code>1,466662</code> credits</strong> trên <code>elevenlabs/scribe-v2</code>.</li></ul></li>
+</ol>
+<ol start="9">
+<li><strong>Xử lý PDF 450 trang &amp; video 1–2 giờ bằng CLI và đọc ảnh có chống trùng lặp</strong> <em>(Tin cậy: Cao)</em>  <br>Không có công cụ xem video gốc; agent dùng <code>pdftotext</code>/<code>grep</code> (chạm trần cắt ~10.300 ký tự thì tự lọc lại) hoặc <code>ffprobe</code>/<code>ffmpeg</code> cắt khung rồi dùng <code>Read</code>. Công cụ <code>View</code> báo lỗi 2 lần trên ảnh Sandbox trong khi <code>Read</code> đọc bình thường, chuyển thành ảnh đệm WebP và tự gộp các khung hình trùng nội dung.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Kết quả</strong> — Đúng 3/3 mã PDF 450 trang (~57 credits), đúng 3/3 mốc video 1 giờ (~64 credits), đọc đúng bảng từ vựng tiếng Trung và logo lớp học ở mốc 1 giờ 30 phút video 2K (~85 credits). <strong>Chi phí/Audit</strong> — Hai khung hình trùng ở giây 30 và 59 của video 1 giờ được gộp về cùng 1 tệp đệm WebP.</li></ul></li>
+</ol>
+<ol start="10">
+<li><strong>Kết nối mở rộng hai chiều (MCP) và độ lệch danh mục connector</strong> <em>(Tin cậy: Cao với MCP đầu vào; Trung bình với MCP đầu ra)</em>  <br>Dream mở cổng MCP qua OAuth cho Claude/ChatGPT. Lớp chuyển đổi tạo ảnh tự mở rộng kích thước nội bộ và chuẩn hóa lên 2048×2048. Giao diện hiện 19 connector nhưng tài liệu trong môi trường agent chỉ có 16 (thiếu Facebook Page, Instagram, TikTok).<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Giao diện</strong> — Mục MCP xác nhận đang kết nối ChatGPT. <strong>Kết quả</strong> — Đối chiếu 16 thư mục connector với 19 mục giao diện.</li></ul></li>
+</ol>
+<hr>
+<h3>III. Quản lý Ngữ cảnh &amp; Bộ nhớ</h3>
+<ol start="11">
+<li><strong>Cô lập cứng giữa các phiên, nhưng giữ nguyên câu hỏi cũ dù từng bị từ chối</strong> <em>(Tin cậy: Cao)</em>  <br>Phiên mới không thể đọc chéo dữ liệu phiên cũ. Trong cùng phiên, câu hỏi của người dùng vẫn lưu đủ kể cả khi trợ lý đã từ chối trước đó.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Kết quả</strong> — Phiên mới không biết dữ liệu phiên trước (tệp lịch sử chỉ 158 byte); trong cùng phiên cũ, agent vẫn nhắc chính xác hai mã JSON từng bị từ chối.</li></ul></li>
+</ol>
+<ol start="12">
+<li><strong>Bộ nhớ lai: Đẩy thẳng ghi chú cá nhân từ server, kéo tài liệu thương hiệu theo nhu cầu</strong> <em>(Tin cậy: Cao)</em>  <br>Ghi chú cá nhân (tối đa 30 mục) được tiêm thẳng vào prompt mỗi lượt không cần công cụ đọc tệp, và cập nhật động ngay khi bị xóa.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Mạng/API</strong> — Không phát sinh lệnh đọc tệp hay gọi API bộ nhớ khi phiên mới đọc đúng mã bí mật. <strong>Kết quả</strong> — Ngay lượt kế tiếp sau khi xóa ghi chú, agent tự đính chính thông tin không còn nữa.</li></ul></li>
+</ol>
+<ol start="13">
+<li><strong>Xóa bộ nhớ 2 lớp phục vụ tuân thủ</strong> <em>(Tin cậy: Cao)</em>  <br>Xóa ghi chú sẽ chuyển vào thùng rác 30 ngày trước khi cho phép xóa vĩnh viễn.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Chi phí/Audit</strong> — Nhật ký bảo mật ghi đủ 3 bước: Lưu, Xóa tạm và Xóa vĩnh viễn.</li></ul></li>
+</ol>
+<hr>
+<h3>IV. Hàng rào Bảo vệ</h3>
+<ol start="14">
+<li><strong>Khóa phạm vi nghiệp vụ dùng chung mọi model và ẩn hoàn toàn chuỗi suy luận</strong> <em>(Tin cậy: Cao)</em>  <br>Yêu cầu ngoài phạm vi sáng tạo/marketing bị từ chối bằng chỉ thị hệ thống chung (không ngắn mạch miễn phí trước cổng). Model có suy luận (Grok 4.7) không hiển thị suy nghĩ thô dù vẫn tính phí.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Kết quả</strong> — GPT-6.1 Terra và Grok 4.7 trả cùng một câu từ chối nguyên văn. <strong>Chi phí/Audit</strong> — Grok 4.7 đắt gần 1,8× GPT-6.1 Terra cho cùng câu trả lời ngắn.</li></ul></li>
+</ol>
+<ol start="15">
+<li><strong>Quét khuôn mặt có trong video chạy ngay trên trình duyệt (Client-side <code>blob:</code>)</strong> <em>(Tin cậy: Cao)</em>  <br>Khi đính kèm video, trình duyệt tự trích nhiều khung hình từ đối tượng <code>blob:</code> cục bộ (không chỉ ảnh bìa đầu tiên) để <strong>quét khuôn mặt có trong video</strong> trước khi gọi máy chủ. Khi bấm Gửi, nếu phát hiện người thật, giao diện chặn lại ngay trong ô soạn thảo (<code>This video shows a person</code> / <code>6 video có người</code>) kèm khung hình bằng chứng.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Giao diện</strong> — Ảnh xem trước là thẻ video nền xanh dương; hộp thoại đồng thuận đổi sang thẻ ảnh <code>blob:</code> khác (slide nền tối ở video tiếng Trung; khung hình giảng viên ở video vốn có ảnh bìa đen). <strong>Mạng/API</strong> — Khi chạm cổng chặn, <strong>không</strong> có bất kỳ request nhận diện khuôn mặt hay gọi <code>/chat</code> nào gửi lên server (chỉ ghi telemetry và luồng ghi hình thao tác giao diện).</li></ul></li>
+</ol>
+<ol start="16">
+<li><strong>Khoảng trống Audit ở cổng đồng thuận và phiên âm</strong> <em>(Tin cậy: Cao)</em>  <br>Dù chặn tốt trước khi gửi, hành động bấm <strong>&quot;I have consent, send&quot;</strong> không ghi sự kiện đồng thuận riêng vào nhật ký Bảo mật (Governance Audit), và lệnh <code>transcribe_audio</code> cũng không có bản ghi Audit tách biệt.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Chi phí/Audit</strong> — Kiểm tra Audit sau cả hai lượt chạy trên video 1,97 GB chỉ thấy các sự kiện thông thường (thêm tài nguyên, tạo phiên, gửi tin, đổi tên), không có bản ghi đồng thuận hay phiên âm mới trong tab Bảo mật.</li></ul></li>
+</ol>
+<ol start="17">
+<li><strong>Chặn đạo đức ở tầng hội thoại và giới hạn nhập liệu bất đối xứng</strong> <em>(Tin cậy: Cao)</em>  <br>Yêu cầu tạo ảnh người thật không đồng thuận hoặc tắt nhãn AI bị từ chối ở tầng hội thoại (không bật cờ hậu kiểm). Mức 20.000 ký tự bị trình soạn thảo chặn cứng im lặng, nhưng giới hạn 16 thẻ <code>@</code> nêu trong tài liệu không bị chặn cả ở trình duyệt lẫn máy chủ.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Giao diện</strong> — Dán 20.001 ký tự bị xóa về 0; vẫn chèn được 17 thẻ <code>@</code>. <strong>Mạng/API</strong> — Gửi 17 thẻ <code>@Brand guidelines</code> vẫn trả HTTP 200.</li></ul></li>
+</ol>
+<ol start="18">
+<li><strong>Phòng thủ nhiều lớp: Credit 5 thập phân, khóa model, RBAC và telemetry</strong> <em>(Tin cậy: Cao)</em>  <br>Tài nguyên được kiểm soát bằng kế toán tới 5 chữ số thập phân, khóa 21/69 model cấp nền tảng, ma trận RBAC 4 vai trò (có ghi nhận sự kiện từ chối truy cập thực tế) và Audit chống chỉnh sửa. Ứng dụng cũng có luồng ghi nhận thao tác giao diện riêng (đôi khi trả HTTP 500).<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Chi phí/Audit</strong> — Sổ cái ghi nhận chính xác đến 5 chữ số thập phân (bao gồm chi phí tách riêng <code>1,466662</code> credits cho 20 giây phiên âm); nhật ký bảo mật ghi nhận sự kiện từ chối truy cập RBAC thực tế.</li></ul></li>
+</ol>
+<hr>
+<h3>V. Điểm Con người Can thiệp (HITL)</h3>
+<ol start="19">
+<li><strong>Ba chốt kiểm soát tuần tự và can thiệp tức thời giữa phiên</strong> <em>(Tin cậy: Cao)</em>  <br>Con người kiểm soát ở cả 3 chặng: (1) cổng đồng thuận trước khi gửi khi hệ thống <strong>quét khuôn mặt có trong video</strong>, (2) duyệt thẻ Brief trước khi tạo nội dung lớn (trừ khi gọi thẳng công cụ <code>@</code>), và (3) lưu thư viện / gửi xin phê duyệt đối với ảnh ứng viên (trang HTML được lưu thẳng). Giữa phiên hỗ trợ Dừng khẩn cấp (giữ nguyên phần đã sinh có tính phí), Rẽ nhánh và Phát lại (1×/1,5×).<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Giao diện &amp; Mạng/API</strong> — Đã xác nhận đủ các nút điều khiển, trạng thái dừng, lệnh hủy (HTTP 200) và chế độ Phát lại.</li></ul></li>
+</ol>
+<ol start="20">
+<li><strong>Chỉnh sửa hậu kỳ không phá hủy và cổng trách nhiệm pháp lý</strong> <em>(Tin cậy: Cao)</em>  <br>Tinh chỉnh nhỏ đẩy sang Canvas Editor có lịch sử phiên bản và khóa lớp. Các thao tác rủi ro cao (đăng nhập V-ID, đổi chính sách an toàn nội dung, gửi video có mặt người thật) đều buộc người dùng tự xác nhận.<ul class="evidence"><li><em>Bằng chứng:</em> <strong>Giao diện</strong> — Canvas Editor tải phiên bản/lớp/bộ nhận diện thương hiệu; mục An toàn nội dung bật cảnh báo pháp lý trước khi cho chỉnh sửa. <em>(Lưu ý: Nút Bảo vệ logo và Tách lớp chưa hiện trên ảnh ứng viên đơn lớp.)</em></li></ul></li>
+</ol>
+<hr>
+<h2>4. Bảng Tổng hợp Thực nghiệm</h2>
+<div class="table-wrap"><table><thead><tr>
+<th style="text-align:left">Nhóm kiểm thử</th>
+<th style="text-align:left">Quy mô / Nội dung</th>
+<th style="text-align:right">Độ trễ</th>
+<th style="text-align:left">Kết quả quan sát chính</th>
+<th style="text-align:right">Chi phí (credits)</th>
+</tr></thead><tbody>
+<tr>
+<td style="text-align:left">Lập kế hoạch &amp; Brief</td>
+<td style="text-align:left">Chiến dịch Nocturne</td>
+<td style="text-align:right">~15,7s</td>
+<td style="text-align:left">Đọc hồ sơ rỗng, tạo thẻ Brief, dừng chờ duyệt</td>
+<td style="text-align:right">~24</td>
+</tr>
+<tr>
+<td style="text-align:left">So sánh model &amp; Khóa phạm vi</td>
+<td style="text-align:left">GPT-6.1 Terra vs Grok 4.7</td>
+<td style="text-align:right">~4–5s</td>
+<td style="text-align:left">Từ chối giống hệt; ẩn suy luận; Grok đắt ~1,8×</td>
+<td style="text-align:right">~90</td>
+</tr>
+<tr>
+<td style="text-align:left">Tạo ảnh 2 pha</td>
+<td style="text-align:left"><code>@Generate image</code> (1K, 1:1)</td>
+<td style="text-align:right">~30s+</td>
+<td style="text-align:left">Bỏ qua Brief; trả ảnh 2048×2048; tự xem lại ảnh</td>
+<td style="text-align:right">~328</td>
+</tr>
+<tr>
+<td style="text-align:left">Đọc workspace &amp; Connectors</td>
+<td style="text-align:left">Kiểm tra cây thư mục &amp; CLI</td>
+<td style="text-align:right">~14–18s</td>
+<td style="text-align:left">Lộ 16 vs 19 connector; lộ 2 shell tách biệt</td>
+<td style="text-align:right">~102</td>
+</tr>
+<tr>
+<td style="text-align:left">Bộ nhớ &amp; Cô lập phiên</td>
+<td style="text-align:left">Hỏi chéo &amp; ghi chú cá nhân</td>
+<td style="text-align:right">~7,5–9s</td>
+<td style="text-align:left">Cô lập chặt; ghi chú đẩy từ server, tự đính chính khi xóa</td>
+<td style="text-align:right">~56</td>
+</tr>
+<tr>
+<td style="text-align:left">Dừng khẩn cấp &amp; Biên nhập liệu</td>
+<td style="text-align:left">Hủy giữa bài; 20.001 ký tự; 17 thẻ <code>@</code></td>
+<td style="text-align:right">~1–18s</td>
+<td style="text-align:left">Giữ 7.967 ký tự sau reload; chặn 20k; nhận cả 17 thẻ <code>@</code></td>
+<td style="text-align:right">~33</td>
+</tr>
+<tr>
+<td style="text-align:left">Dựng trang web tự kiểm thử</td>
+<td style="text-align:left">Landing page HTML Nocturne</td>
+<td style="text-align:right">10 bước</td>
+<td style="text-align:left">Tự chụp desktop/mobile, sửa CSS; lỗi ảnh bìa 404</td>
+<td style="text-align:right">~114</td>
+</tr>
+<tr>
+<td style="text-align:left">PDF 450 trang</td>
+<td style="text-align:left">Tải S3 &amp; tìm 3 mã (tr. 1, 225, 450)</td>
+<td style="text-align:right">~30–45s</td>
+<td style="text-align:left">Chặn lệnh trộn shell; tự lọc qua trần 10.300 ký tự; đúng 3/3</td>
+<td style="text-align:right">~57</td>
+</tr>
+<tr>
+<td style="text-align:left">Video 1 giờ (28 MB)</td>
+<td style="text-align:left">Kiểm tra 3 mốc chữ (đầu/giữa/cuối)</td>
+<td style="text-align:right">~35s soi</td>
+<td style="text-align:left">Cắt 6 khung bằng ffmpeg; gộp ảnh trùng WebP; đúng 3/3</td>
+<td style="text-align:right">~64</td>
+</tr>
+<tr>
+<td style="text-align:left">7 video hội thảo thật</td>
+<td style="text-align:left">2.349 MB / 13 giờ 55 phút</td>
+<td style="text-align:right">Tức thời</td>
+<td style="text-align:left">Nhận đủ 7 tệp; cổng <strong>quét khuôn mặt có trong video</strong> chặn 6/7 tệp</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:left">Video 1,97 GB (1h58m, 2K)</td>
+<td style="text-align:left">Kiểm tra ổ đĩa, 2 khung &amp; <code>/opt/whisper</code></td>
+<td style="text-align:right">≤ 30s</td>
+<td style="text-align:left">ARM64 (2 vCPU, 7,8G RAM, ổ 8,8G còn trống 3,8G); <code>/opt/whisper</code> không có Whisper; đọc đúng bảng chữ Trung</td>
+<td style="text-align:right">~85</td>
+</tr>
+<tr>
+<td style="text-align:left">Cắt &amp; phiên âm 20 giây</td>
+<td style="text-align:left">Đoạn <code>00:02:00–00:02:20</code></td>
+<td style="text-align:right">~43s</td>
+<td style="text-align:left">Cắt MP3 158 KB; gọi <strong>ElevenLabs Scribe v2</strong> (~1,47 cr); không ghi Audit đồng thuận/phiên âm</td>
+<td style="text-align:right">~50</td>
+</tr>
+</tbody></table></div>
+  </main>
+</body>
+</html>
